@@ -1,0 +1,64 @@
+﻿Coachpro Tailor — بیچنے والے کی گائیڈ / Seller guide
+یہ فائل اور CoachproKeyMaker.exe صرف آپ کے لیے ہیں۔ دکانوں کو کبھی نہ دیں۔
+This file and CoachproKeyMaker.exe are for you only. Never give them to shops.
+
+=== اردو ===
+
+الف) ایک بار کا کام
+1. CoachproKeyMaker.exe کھولیں (پہلی بار ونڈوز وارننگ دے تو More info > Run anyway)۔
+2. "سیلر کی بنائیں": کم از کم 8 حروف کا مضبوط پاس ورڈ رکھیں اور کہیں لکھ لیں۔
+3. "حفاظت" ٹیب > "کاپی محفوظ کریں": سیلر کی فائل (.cpkey) کی کاپی USB میں اور ایک
+   اور محفوظ جگہ رکھیں۔ یہ اور پاس ورڈ دونوں گم ہو گئے تو پہلے سے بیچی گئی ایپ کے لیے
+   کی نہیں بن سکے گی (پھر نئی تیار کردہ ایپ دینی پڑے گی)۔
+4. "ایپ تیار کریں" ٹیب > CoachproTailor.exe منتخب کریں > تیار شدہ کاپی محفوظ کریں۔
+   اس سے آپ کی پبلک کی ایپ میں لکھی جاتی ہے، پرائیویٹ کی نہیں۔
+   تیار شدہ exe کو ہی دکانوں والے زپ فولڈر میں رکھیں (پرانی exe کی جگہ)۔
+   تیار نہ کی گئی ایپ میں صرف 14 دن کی آزمائش چلتی ہے، کوئی کی قبول نہیں ہوتی۔
+   نئے ورژن کی ہر exe کو بھی ایک بار ایسے ہی تیار کریں۔
+
+ب) ہر نئی فروخت پر
+1. دکان والا ایپ کے "لائسنس" صفحے سے "کمپیوٹر کوڈ" آپ کو بھیجے۔
+2. Key Maker کھولیں، پاس ورڈ ڈالیں، "نئی کی" ٹیب: دکان کا نام، فون، کمپیوٹر کوڈ،
+   قسم (سالانہ / تاحیات / مقررہ تاریخ تک)، رقم، نوٹ > "کی بنائیں"۔
+3. "واٹس ایپ پیغام کاپی" دبا کر دکان والے کو بھیج دیں۔
+4. ہر کی "فروخت" کی فہرست میں خود درج ہوتی ہے؛ ایکسل (CSV) میں محفوظ کر سکتے ہیں۔
+- تجدید: اسی کمپیوٹر کوڈ کے لیے نئی تاریخ والی نئی کی بنا کر دیں۔
+- دکان نے کمپیوٹر بدلا: نیا کمپیوٹر کوڈ لیں اور نئی کی بنائیں۔
+- "کی جانچیں" ٹیب سے کسی بھی کی میں لکھی معلومات دیکھ سکتے ہیں۔
+
+ج) اپنی فائلیں
+Key Maker کی فائلیں: %APPDATA%\CoachproKeygen (سیلر کی اور فروخت کی فہرست)۔
+اپنا کمپیوٹر بدلیں تو نئے کمپیوٹر پر Key Maker کھول کر "پرانی سیلر کی فائل لائیں"۔
+(فروخت کی فہرست sales.json بھی اسی فولڈر سے ساتھ کاپی کر لیں۔)
+
+د) کوڈ سائننگ (اختیاری)
+ونڈوز کی "Windows protected your PC" وارننگ ختم کرنے کے لیے کوڈ سائننگ سرٹیفکیٹ
+خریدنا پڑتا ہے۔ سائن ہمیشہ ایپ "تیار" کرنے کے بعد کریں، پہلے نہیں۔
+
+=== English ===
+
+A) Once
+1. Open CoachproKeyMaker.exe (if Windows warns: More info > Run anyway).
+2. "Create seller key" with a strong password of 8+ characters. Write it down.
+3. Safety tab > "Save a copy": keep the seller key file (.cpkey) on a USB stick and one
+   more safe place. If both the file and the password are lost, no more keys can be
+   made for apps already sold.
+4. Prepare app tab > choose CoachproTailor.exe > save the prepared copy. This writes
+   your public key into the app (never the private key). Put the prepared exe in the
+   shop zip in place of the original. An unprepared app only runs the 14-day trial and
+   accepts no keys. Prepare every new version's exe the same way.
+
+B) Each sale
+1. The shop sends the "Machine code" from the app's Licence page.
+2. Key Maker > password > New key: shop name, phone, machine code, type (yearly /
+   lifetime / until a date), amount, note > "Make key".
+3. "Copy message" and send it on WhatsApp.
+4. Every key is saved in the Sales list (Save CSV for Excel).
+- Renewal: make a new key with a new end date for the same machine code.
+- Shop changed computer: get the new machine code and make a new key.
+
+C) Your files: %APPDATA%\CoachproKeygen (seller key + sales.json). On a new computer
+   use "Restore a seller key file", and copy sales.json too.
+
+D) Code signing (optional) removes the Windows SmartScreen warning; sign the exe only
+   after preparing it.

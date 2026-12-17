@@ -1,0 +1,18 @@
+# Build output
+dist/
+*.exe
+*.zip
+
+# Seller licence keys and sales records: never commit
+*.cpkey
+seller-key*
+sales.json
+
+# Shop data
+*.db
+*.db-wal
+*.db-shm
+
+# Tooling
+node_modules/
+.env*

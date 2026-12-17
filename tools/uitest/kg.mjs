@@ -1,0 +1,28 @@
+import { JSDOM } from 'jsdom'; import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
+const UI = process.argv[2], BASE = 'http://127.0.0.1:8766', MC = process.argv[3];
+const dom = new JSDOM(fs.readFileSync(path.join(UI, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/, ''), { url: BASE + '/', pretendToBeVisual: true });
+const { window } = dom;
+for (const k of Object.getOwnPropertyNames(window)) { if (!(k in globalThis)) { try { globalThis[k] = window[k]; } catch {} } }
+globalThis.window = window; globalThis.document = window.document;
+Object.defineProperty(globalThis, 'navigator', { value: window.navigator, configurable: true });
+const origFetch = fetch; globalThis.fetch = (u, o) => origFetch(new URL(u, BASE), o);
+const toasts = []; new window.MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => toasts.push(n.className + ':' + n.textContent)))).observe(document.getElementById('toast'), { childList: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const btn = (txt) => [...document.querySelectorAll('button')].find((b) => b.textContent.includes(txt));
+const inputs = () => [...document.querySelectorAll('#app input, #app select, #app textarea')];
+const set = (el, v) => { el.value = v; el.dispatchEvent(new window.Event('change')); };
+await import(pathToFileURL(path.join(UI, 'kg.js')).href); await sleep(400);
+let [p1, p2] = inputs(); set(p1, 'sellerpass1'); set(p2, 'sellerpass1'); btn('Create seller key').click(); await sleep(2500);
+console.log('after create, tab:', document.querySelector('.tabs .on')?.textContent, '| who:', document.getElementById('who').textContent);
+btn('New key').click(); await sleep(300);
+const f = inputs(); set(f[0], 'Al-Noor Tailors'); set(f[1], '0300-1234567'); set(f[2], MC); set(f[3], 'yearly'); set(f[5], '15000');
+btn('Make key').click(); await sleep(600);
+const key = document.querySelector('.key')?.textContent; console.log('key:', key);
+console.log('message:', document.querySelector('pre.msg')?.textContent.slice(0, 80));
+btn('Sales').click(); await sleep(400); console.log('sales rows:', document.querySelectorAll('table tr').length - 1);
+btn('Check key').click(); await sleep(300); set(inputs()[0], key); btn('Check').click(); await sleep(400); console.log('check:', document.querySelector('table')?.textContent);
+btn('Prepare app').click(); await sleep(300); console.log('prepare page ok:', !!btn('Choose exe'));
+btn('Safety').click(); await sleep(300); btn('Lock').click(); await sleep(400); console.log('locked view has unlock:', !!btn('Unlock'));
+console.log('bad toasts:', toasts.filter((x) => x.startsWith('bad')));
+fs.writeFileSync('/tmp/key.txt', key || '');
+process.exit(0);
